@@ -1,0 +1,24 @@
+# Christie RAG — Python dependencies
+# Install with: pip install -r requirements.txt
+#
+# Requires Python 3.10+
+# Ollama must be installed separately: https://ollama.com/download
+# After installing Ollama, pull the model: ollama pull mistral
+
+# ── Data fetching ──────────────────────────────────────────────────────────────
+requests>=2.31.0            # Gutenberg HTTP fetching
+
+# ── Chunking ───────────────────────────────────────────────────────────────────
+tiktoken>=0.7.0             # BPE tokenizer for accurate token counts
+
+# ── Embeddings & vector store ──────────────────────────────────────────────────
+sentence-transformers>=3.0.0  # local embedding model (all-MiniLM-L6-v2)
+chromadb>=0.5.0               # vector store with persistence
+
+# ── LLM integration ────────────────────────────────────────────────────────────
+ollama>=0.3.0               # Ollama Python client
+langchain-ollama>=0.1.0     # LangChain wrapper for Ollama
+langchain-core>=0.2.0       # LangChain core primitives
+
+# ── UI ─────────────────────────────────────────────────────────────────────────
+streamlit>=1.35.0           # web UI
