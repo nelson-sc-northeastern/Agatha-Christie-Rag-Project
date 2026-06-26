@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Case File — The Christie Archive</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{% static 'chat/style.css' %}">
+</head>
+<body>
+
+  <!-- Hidden form supplies the CSRF cookie for fetch() requests -->
+  <form id="csrf-form" hidden>{% csrf_token %}</form>
+
+  <div class="board">
+
+    <header class="board__header">
+      <div class="tab"><span class="tab__label">Case File No. 14</span></div>
+      <h1 class="board__title">The Christie Archive</h1>
+      <div class="status" id="status-indicator" data-state="idle">
+        <span class="status__dot"></span>
+        <span class="status__text" id="status-text">checking archive&hellip;</span>
+      </div>
+    </header>
+
+    <div class="board__body">
+
+      <aside class="clipboard">
+        <div class="clip" aria-hidden="true"></div>
+
+        <h2 class="clipboard__heading">Evidence Filters</h2>
+
+        <label class="field">
+          <span class="field__label">Book</span>
+          <select id="filter-book">
+            <option value="">All books</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span class="field__label">Series</span>
+          <select id="filter-series">
+            <option value="">All series</option>
+            <option value="poirot">Poirot</option>
+            <option value="tommy">Tommy &amp; Tuppence</option>
+            <option value="standalone">Standalone</option>
+            <option value="quin">Mr. Quin</option>
+          </select>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span class="field__label">From year</span>
+            <input type="number" id="filter-year-from" placeholder="1920" min="1900" max="1940">
+          </label>
+          <label class="field">
+            <span class="field__label">To year</span>
+            <input type="number" id="filter-year-to" placeholder="1940" min="1900" max="1940">
+          </label>
+        </div>
+
+        <label class="field">
+          <span class="field__label">Passages retrieved &mdash; <span id="k-value">5</span></span>
+          <input type="range" id="filter-k" min="2" max="10" value="5">
+        </label>
+
+        <h2 class="clipboard__heading clipboard__heading--spaced">Leads to Follow</h2>
+        <ul class="leads" id="suggested-leads">
+          <li><button class="lead" data-q="How does Poirot use his little grey cells?">Poirot's grey cells</button></li>
+          <li><button class="lead" data-q="What is the relationship between Poirot and Hastings?">Poirot &amp; Hastings</button></li>
+          <li><button class="lead" data-q="How does Christie use red herrings to mislead the reader?">Red herrings</button></li>
+          <li><button class="lead" data-q="Describe Poirot's physical appearance.">Poirot's appearance</button></li>
+          <li><button class="lead" data-q="How does the Tommy and Tuppence partnership work?">Tommy &amp; Tuppence</button></li>
+        </ul>
+
+        <button class="btn btn--ghost" id="clear-btn" type="button">Clear the board</button>
+      </aside>
+
+      <main class="corkboard" id="corkboard">
+        <p class="empty-state" id="empty-state">Pin a question to the board to begin.</p>
+      </main>
+
+    </div>
+
+    <form class="query-bar" id="query-form">
+      <span class="query-bar__prefix">Q:</span>
+      <input type="text" id="question-input" class="query-bar__input"
+             placeholder="Ask about Christie's novels&hellip;" autocomplete="off">
+      <button type="submit" class="btn btn--brass" id="ask-btn">File query</button>
+    </form>
+
+  </div>
+
+  <script src="{% static 'chat/app.js' %}"></script>
+</body>
+</html>
